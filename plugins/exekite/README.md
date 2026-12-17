@@ -21,9 +21,9 @@ For claude.ai and Claude Desktop, follow the [install guide](https://github.com/
 
 An Exekite account. Creating and editing games requires an Exekite plan that includes game creation; listing, reading and playing your existing games do not. Building, checking and playtesting a game count as build time on your Exekite account. Store submission, signing, agreements, notarization and project deletion stay with you in Exekite Studio.
 
-## Generated art and sound are part of a game build
+## Generated art is part of a game build
 
-Exekite builds complete, playable games. Generated sprites, images, sound, music and 3D models are inputs to a game build: each is made for a game in your Exekite account and wired into that game, and Exekite offers no standalone image, video or audio generation. When you ask for one, Claude gets a price quote for that exact request and generates it. The charge comes off your existing Exekite balance and is never more than the quoted maximum; a generation that fails costs nothing. Claude then tells you what was generated and what it cost, wires it into your game and tests the build. Claude may show its own permission prompt before a paid tool runs, depending on your settings. Art and sound written in code use no paid generation.
+Exekite builds complete, playable games. Generated sprites, images and 3D models are inputs to a game build: each is made for a game in your Exekite account and wired into that game, and Exekite offers no standalone image, video or audio generation. When you ask for one, Claude gets a price quote for that exact request and generates it. The charge comes off your existing Exekite balance and is never more than the quoted maximum; a generation that fails costs nothing. Claude then tells you what was generated and what it cost, wires it into your game and tests the build. Claude may show its own permission prompt before a paid tool runs, depending on your settings. Art and sound written in code use no paid generation.
 
 ## Play and watch
 

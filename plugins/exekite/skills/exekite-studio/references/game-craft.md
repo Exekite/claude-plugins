@@ -18,7 +18,7 @@ Inspect the existing asset library and requested game element before creating a 
 
 The sprite-sheet recipe currently generates side-view `walk`, `jump`, `attack`, `idle`, `run`, `hurt` and `death` animations. Choose only the needed names. For a platformer, `idle`, `run` and `jump` are supported; `fall` is not a separate generation name. Inspect the returned jump frames before choosing suitable airborne frames for the descending state. Implement that reuse in authored gameplay or animation wiring without editing platform-managed generated files, and say that falling reuses generated jump art. Test ascent, descent and landing; do not infer the actual frame poses or a successful transition from the recipe prompt alone.
 
-A generated sound effect or music track is one clip of 1 to 47 seconds, the provider's limit. For longer background music, generate a clip of up to 47 seconds and loop it in the game rather than asking for a longer clip.
+The asset services make no sound on this connection: a game's sound is written in code, or comes from the person's own files through `begin_file_upload` and `attach_game_asset`.
 
 For requested asset-service work, complete this sequence:
 

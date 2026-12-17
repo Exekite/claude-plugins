@@ -8,7 +8,7 @@ description: "For Exekite-hosted Godot games only. Typed ArtBank accessors and l
 Use this craft when integrating existing media or a model created through the
 Exekite connection. The typed `create_3d_model`, `open_3d_model`, and
 `save_3d_model` tools can author and register a retained model, source and
-preview. Paid image, sound, and animation generation, when the user asks for
+preview. Paid image and animation generation, when the user asks for
 it, uses `estimate_cost` and then the matching paid asset tool; a code edit
 does not request those providers. Procedural geometry and synthesized audio
 remain valid assets.

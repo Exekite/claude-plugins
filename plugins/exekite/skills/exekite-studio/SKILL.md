@@ -37,7 +37,7 @@ Work in a game's workspace counts as the account's build time while it keeps tha
 
 ## Paid media, release, and handoff
 
-For an unspecified first build, procedural or existing assets are a safe starting point. When the user requests Exekite-generated sprites, images, models or sound, use the asset services and complete the integration; do not silently substitute procedural art. A temporary no-paid first build or a declined key-art choice is not a permanent refusal of later asset requests. Honor the latest instruction and any spending limit still in force.
+For an unspecified first build, procedural or existing assets are a safe starting point. When the user requests Exekite-generated sprites, images or models, use the asset services and complete the integration; do not silently substitute procedural art. A temporary no-paid first build or a declined key-art choice is not a permanent refusal of later asset requests. Honor the latest instruction and any spending limit still in force.
 
 The current sprite-sheet service supports the side-view names `walk`, `jump`, `attack`, `idle`, `run`, `hurt` and `death`. Request the needed subset; do not submit `fall` as a generation name. For a falling state, inspect and reuse suitable generated jump frames in the game wiring, disclose that reuse, and playtest it. A separately generated fall clip is not available through this recipe.
 

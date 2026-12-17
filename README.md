@@ -1,6 +1,6 @@
 # Exekite for Claude
 
-Exekite is a game studio you use through Claude. Claude writes a game's design, game code and scenes; Exekite stores the game, runs automated checks and playtests in an isolated workspace, keeps each verified revision, and prepares preview links, source exports and release builds. Generated sprites, images, sound, music and 3D models are made only for a game in your Exekite account, as inputs to its build.
+Exekite is a game studio you use through Claude. Claude writes a game's design, game code and scenes; Exekite stores the game, runs automated checks and playtests in an isolated workspace, keeps each verified revision, and prepares preview links, source exports and release builds. Generated sprites, images and 3D models are made only for a game in your Exekite account, as inputs to its build.
 
 This repository holds the [Exekite plugin](https://github.com/exekite/claude-plugins/tree/main/plugins/exekite): the Exekite connector, `https://mcp.exekite.com/mcp`, and 15 skills that teach Claude the Exekite workflow and game development.
 
@@ -55,9 +55,9 @@ A first build can take more tool calls than one Claude reply allows. If Claude s
 
 Chats in Claude Desktop use the plugins, connectors and skills of your Claude account, so set Exekite up as in the claude.ai section (Customize is in the sidebar). The Code tab's local sessions also receive the connectors you connected on your Claude account; add plugins there with + → Add plugins. In a terminal, follow the Claude Code steps.
 
-## Generated art and sound
+## Generated art
 
-When you ask for generated sprites, images, sound, music or 3D models for a game, Claude gets a price quote for that exact request and generates it. The charge comes off your existing Exekite balance and is never more than the quoted maximum; a generation that fails costs nothing. Claude then tells you what was generated and what it cost, wires it into the game and tests the build. Building, checking and playtesting a game count as build time on your Exekite account. Art and sound written in code use no paid generation.
+When you ask for generated sprites, images or 3D models for a game, Claude gets a price quote for that exact request and generates it. The charge comes off your existing Exekite balance and is never more than the quoted maximum; a generation that fails costs nothing. Claude then tells you what was generated and what it cost, wires it into the game and tests the build. Building, checking and playtesting a game count as build time on your Exekite account. Exekite generates no sound through Claude: a game's sound is written in code or comes from your own files. Art and sound written in code use no paid generation.
 
 ## Permissions and disconnecting
 
