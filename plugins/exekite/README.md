@@ -4,18 +4,11 @@ Build and test games with Claude. Claude writes each game's design, game code an
 
 The plugin adds the Exekite connector (`https://mcp.exekite.com/mcp`) and 15 skills: the `exekite-studio` workflow and 14 game-development skills covering syntax, scene layout, signals, object lifetimes, collisions, moving bodies, resources, tile maps, HUD layout, start and pause input, debugging and asset wiring.
 
-## Install
+## Get started
 
-In Claude Code:
+Add the Exekite plugin to Claude, then connect the Exekite connector and sign in. On Exekite's consent page you choose which games Claude may use and which permissions it gets. Try: "Make a small keyboard-controlled arcade game with geometric art."
 
-```
-/plugin marketplace add exekite/claude-plugins
-/plugin install exekite@exekite
-```
-
-Then run `/mcp`, select the Exekite server and sign in. On Exekite's consent page you choose which games Claude may use and which permissions it gets. Try: "Make a small keyboard-controlled arcade game with geometric art."
-
-For claude.ai and Claude Desktop, follow the [install guide](https://github.com/exekite/claude-plugins#readme).
+The [setup guide](https://github.com/exekite/claude-plugins#readme) covers Claude Code, claude.ai and Claude Desktop.
 
 ## What you need
 
@@ -33,7 +26,7 @@ After building or changing a game, Claude prepares a preview link so you can pla
 
 Claude sends the arguments of each Exekite tool call to Exekite and receives the results. Depending on the action, this includes game design, source files, uploaded assets, screenshots, runtime observations, job state, and account and project metadata. Exekite uses Cloudflare to store and run projects, revisions and operation records. A generation you ask for can send the asset description and the source media it needs to fal, Exekite's media provider; it does not start another game-authoring model. The Claude app you use handles the conversation and the returned results under its own policies.
 
-Exekite never asks for your password or a token in chat. You can disconnect Claude at any time in Exekite Studio under Account → Connected assistants, which ends that connection's access and its unexpired preview links without deleting your games; a password reset or change disconnects every assistant. Upload links last 15 minutes and download links 5 minutes. Creating a public share changes who can open that game's build, and Claude creates one only when you ask.
+Exekite never asks for your password or any other secret in chat. You can disconnect Claude at any time in Exekite Studio under Account → Connected assistants, which ends that connection's access and its unexpired preview links without deleting your games; a password reset or change disconnects every assistant. A link for sending a file to Exekite lasts 15 minutes, and a link for fetching a file from it lasts 5 minutes. Creating a public share changes who can open that game's build, and Claude creates one only when you ask.
 
 See the [privacy policy](https://exekite.com/privacy), [terms](https://exekite.com/terms) and [support](https://exekite.com/contact).
 
