@@ -1,7 +1,7 @@
 {
   "name": "exekite",
   "displayName": "Exekite",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Build and test games with Claude. Exekite stores each game, runs automated checks and playtests, and prepares previews, source exports and release builds.",
   "author": {
     "name": "Exepad LLC",
@@ -13,7 +13,7 @@
   "privacyPolicyUrl": "https://exekite.com/privacy",
   "termsOfServiceUrl": "https://exekite.com/terms",
   "supportUrl": "https://exekite.com/contact",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "games",
     "game-development",

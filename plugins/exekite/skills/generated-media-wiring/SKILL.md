@@ -239,7 +239,7 @@ falls back to the procedural visual.
 ## Why the legacy AssetRegistry guard shape matters
 
 `get_texture()` NEVER returns null — a missing id resolves to the 16x16 magenta
-checker at `res://assets/placeholders/_missing.png`. So a null check cannot tell
+placeholder checker. So a null check cannot tell
 you whether real art arrived, and `is_placeholder()` is the only correct test.
 That distinction is not academic: using the wrong guard for a kind ships a
 broken game with a GREEN gate, because every tier sees a texture that loaded.
