@@ -8,7 +8,7 @@ The plugin adds the Exekite connector (`https://mcp.exekite.com/mcp`) and 15 ski
 
 Sign in to the Exekite connector. On Exekite's consent page you choose which games Claude may use and which permissions it gets. Try: "Make a small keyboard-controlled arcade game with geometric art."
 
-The [guide](https://github.com/exekite/claude-plugins#readme) covers Claude Code, claude.ai and Claude Desktop.
+[Connect your assistant](https://exekite.com/connect-your-assistant) explains the steps.
 
 ## What you need
 

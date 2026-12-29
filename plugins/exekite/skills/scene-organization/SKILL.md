@@ -21,8 +21,8 @@ project_root/
 
 **The hosted authoring path rules are enforced.** Godot's cache folder and other
 platform-managed/private paths are refused. Read the returned turn state
-rather than assuming a refusal rolled back the draft. (`.json` and `.md` are
-also accepted suffixes.)
+rather than assuming a refusal rolled back the draft. (JSON and Markdown files
+are also accepted.)
 
 Within those rules, group however the game reads best. A conventional shape:
 
