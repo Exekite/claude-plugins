@@ -1,6 +1,6 @@
 ---
 name: godot-4-syntax-vs-3
-description: "For Exekite-hosted Godot games only. Godot 3 → 4 migration cheat sheet. Use when written or encountered GDScript shows a Godot-3 idiom — `KinematicBody2D`, string-based 4-arg `connect()`, `yield(...)`, `OS.get_ticks_msec`, `export var`, or a `Pool*Array`. Covers body renames, connect changes, exports, lifecycle, math/utility relocations."
+description: "For Exekite-hosted Godot games only. Godot 3 → 4 migration cheat sheet. Use when written or encountered GDScript shows a Godot-3 idiom — `KinematicBody2D`, string-based 4-arg `connect()`, `yield(...)`, `OS.get_ticks_msec`, an export keyword without its `@`, or a `Pool*Array`. Covers body renames, connect changes, exports, lifecycle, math/utility relocations."
 ---
 
 # Godot 3 → 4 syntax migration
@@ -52,12 +52,10 @@ hit.emit(10)                   # Godot 3 used `emit_signal("hit", 10)`
 
 ## Exports
 
-```gdscript
-# WRONG
-export var speed := 100.0
-export(int, 1, 10) var difficulty := 1
+Godot 3 wrote the export keyword bare, with the type and range in parentheses
+after it. In Godot 4 that is a parse error: every export is an `@` annotation.
 
-# RIGHT
+```gdscript
 @export var speed: float = 100.0
 @export_range(1, 10) var difficulty: int = 1
 @export_group("Movement")    # groups in the Inspector
@@ -70,7 +68,7 @@ hint. Omitting the step still exports a range: integers default to 1, while
 float increments depend on the Inspector's default-float-step setting.
 The two-argument form is valid; it does not force float values to integers.
 
-`@onready` is unchanged in spirit; the syntax is the same `@onready var sprite: Sprite2D = $Sprite2D`.
+`@onready` is unchanged in spirit; the syntax is the same `@onready var sprite: Sprite2D = get_node("Sprite2D")`.
 
 ## Lifecycle and types
 
@@ -158,4 +156,4 @@ The `.tres` saves the values; the script provides the schema. Some Exekite games
 - [ ] No `OS.get_ticks_msec()` — `Time.*`.
 - [ ] All `func`s have a return type (or `-> void`).
 - [ ] No 4-arg `move_and_slide` — set velocity, call no-arg.
-- [ ] All `export` annotations use `@export` form.
+- [ ] Every exported variable uses the `@export` form.

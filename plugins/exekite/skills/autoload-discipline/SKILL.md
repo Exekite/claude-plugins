@@ -26,9 +26,9 @@ has an `autoload/` directory.
   (`src/engine/birth.ts`), and you cannot add one. A `/root/<Name>` reference
   in such a game is an INVENTED singleton: remove the reference and put the
   state on the root game script — do not guard it.
-- Only a legacy project born by the frozen Python agent (edit lane) may carry
+- Only a legacy project born by the earlier, frozen agent (edit lane) may carry
   platform autoloads — notably `AssetRegistry` (the user's paid generated
-  art; load the `generated-media-wiring` skill before touching it) and shell
+  art; load the `generated-media-wiring` skill before touching it) and platform
   entries like `TouchControls`. Guard those lookups.
 - **Anything under `addons/` is the platform.** Do not edit, delete, or
   "normalize" it to fix an error. If an error stanza points into `addons/`,
@@ -49,7 +49,7 @@ rejected.
 
 For anything `AssetRegistry`-shaped, load the `generated-media-wiring` skill —
 it owns the four guard shapes and the kind-matching rules. For any other
-legacy platform autoload (e.g. `TouchControls` in a Python-born project), use
+legacy platform autoload (e.g. `TouchControls` in such a legacy project), use
 `get_node_or_null("/root/<Name>")` and degrade gracefully when it is absent.
 
 There are no other platform autoloads to look up — `/root/ExekiteLive`,

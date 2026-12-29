@@ -1,6 +1,6 @@
 ---
 name: gdscript-style
-description: "For Exekite-hosted Godot games only. GDScript house style — naming, type-hint policy, script section ordering, node-reference forms, signal-up/call-down. Use when a specific convention question arises (naming a signal, ordering sections, choosing $-path vs %unique-name access) or when reviewing GDScript for style drift."
+description: "For Exekite-hosted Godot games only. GDScript house style — naming, type-hint policy, script section ordering, node-reference forms, signal-up/call-down. Use when a specific convention question arises (naming a signal, ordering sections, choosing a relative path vs %unique-name access) or when reviewing GDScript for style drift."
 ---
 
 # GDScript style
@@ -101,8 +101,9 @@ You don't have to be religious about it, but be consistent within a file.
 
 ```gdscript
 # (a) @onready + relative path — for stable, scene-internal nodes
-@onready var sprite: Sprite2D = $Sprite2D
-@onready var hp_bar: ProgressBar = $UI/HPBar
+#     (the dollar-sign shorthand is the same call)
+@onready var sprite: Sprite2D = get_node("Sprite2D")
+@onready var hp_bar: ProgressBar = get_node("UI/HPBar")
 
 # (b) @onready + % unique name — for nodes whose path may move within a scene
 #     (requires `unique_name_in_owner = true` on that node's [node] entry in
@@ -110,7 +111,7 @@ You don't have to be religious about it, but be consistent within a file.
 @onready var camera: Camera2D = %Camera
 ```
 
-AssetRegistry-guarded art in a Python-born game is the `generated-media-wiring` skill's domain — do not invent `/root/` lookups; freeform games have no autoloads.
+AssetRegistry-guarded art in a legacy game is the `generated-media-wiring` skill's domain — do not invent `/root/` lookups; freeform games have no autoloads.
 
 Avoid `get_node("Some/Long/Brittle/Path")` with string concatenation. If a path needs to be dynamic, use `find_child(name, true, false)`, but interrogate whether the design needs to be that loose first.
 
@@ -128,7 +129,7 @@ func _on_body_entered(body: Node) -> void:
 # Level (parent — owns the score, since freeform games keep cross-scene
 # state on the root game script, not on an autoload)
 func _ready() -> void:
-    for coin in $Coins.get_children():
+    for coin in get_node("Coins").get_children():
         coin.coin_collected.connect(_on_coin_collected)
 
 func _on_coin_collected(amount: int) -> void:
@@ -174,7 +175,7 @@ Don't comment things that the type and name already say. `# decreases hp` above 
 
 - Untyped function parameters or return types in shipped code.
 - `:=` on a value whose type Godot cannot infer — an untyped array/dictionary element, an unknown member on a `get_parent()` result, or any `Variant`-returning call. It is a parse error, not a fallback.
-- `get_node()` with a long path string instead of `$RelativePath` or `%UniqueName`.
+- A long absolute path string in `get_node()` instead of a short relative path or `%UniqueName`.
 - Side effects at the top of the file (lines outside `func`s) — initialization belongs in `_ready` or `_init`.
 - `_process(delta)` doing physics-affecting work — that belongs in `_physics_process(delta)`.
 - 200-line scripts with no class boundary. If you can name a slice "this is what the X system does", it's probably a separate script.

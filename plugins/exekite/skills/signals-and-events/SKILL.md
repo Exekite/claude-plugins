@@ -80,7 +80,7 @@ func _on_body_entered(body: Node) -> void:
 
 # Level (parent)
 func _ready() -> void:
-    for c in $Coins.get_children():
+    for c in get_node("Coins").get_children():
         c.collected.connect(_on_coin_collected)
 
 func _on_coin_collected(amount: int) -> void:
@@ -90,7 +90,7 @@ func _on_coin_collected(amount: int) -> void:
 **Call-down**: a parent reaching into a known child via a typed reference is fine.
 
 ```gdscript
-@onready var hud: HUD = $HUD
+@onready var hud: HUD = get_node("HUD")
 func _on_player_died() -> void:
     hud.show_game_over()
 ```
@@ -106,7 +106,7 @@ Signals aren't always right. Direct calls beat signals when:
 
 ## Fan-out across unrelated systems (no autoload exists)
 
-There is **no `EventBus`, no `GameState`, no shell** in an authored game. The
+There is **no `EventBus`, no `GameState`, no platform wrapper** in an authored game. The
 harness writes `project.godot` with the entire `[autoload]` section stripped, and
 you may not write `addons/`, so every global singleton name you might have seen
 elsewhere is an undeclared identifier here — a parse error the gate catches.
@@ -187,8 +187,10 @@ explicitly after wiring the listener:
 ```gdscript
 # In the parent that owns Player and HUD:
 func _ready() -> void:
-    $Player.health_changed.connect($HUD.update_health)
-    $HUD.update_health($Player.health, $Player.max_health)
+    var player: Player = get_node("Player")
+    var hud: HUD = get_node("HUD")
+    player.health_changed.connect(hud.update_health)
+    hud.update_health(player.health, player.max_health)
 ```
 
 Use the same pattern for score, cooldown and inventory. Verify the HUD before the

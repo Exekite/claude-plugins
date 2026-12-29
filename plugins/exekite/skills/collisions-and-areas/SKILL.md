@@ -32,7 +32,7 @@ Common shapes: `CircleShape2D`, `RectangleShape2D`, `CapsuleShape2D` (good for c
 
 Shapes can be enabled/disabled per-frame:
 ```gdscript
-$CollisionShape2D.set_deferred("disabled", true)   # safe inside a signal handler
+get_node("CollisionShape2D").set_deferred("disabled", true)   # safe inside a signal handler
 ```
 
 The `set_deferred` form is required when toggling INSIDE a body_entered/area_entered handler — toggling synchronously confuses the physics step.
@@ -174,7 +174,7 @@ Sometimes you want a one-shot "what's in this region right now?" instead of an e
 ```gdscript
 var space := get_world_2d().direct_space_state
 var query := PhysicsShapeQueryParameters2D.new()
-query.shape = $CollisionShape2D.shape
+query.shape = get_node("CollisionShape2D").shape
 query.transform = global_transform
 query.collision_mask = collision_mask
 var hits := space.intersect_shape(query, 32)   # max results
@@ -211,7 +211,7 @@ extends StaticBody2D
 @export var wall_size := Vector2(80, 40)
 
 func _ready() -> void:
-    var collision := $CollisionShape2D as CollisionShape2D
+    var collision := get_node("CollisionShape2D") as CollisionShape2D
     var local_shape := collision.shape.duplicate() as RectangleShape2D
     local_shape.size = wall_size
     collision.shape = local_shape

@@ -14,11 +14,11 @@ does not request those providers. Procedural geometry and synthesized audio
 remain valid assets.
 
 Keep distinct procedural variants in named visual builder functions and sounds
-in literal named slots such as `_sfx["gem"] = _wav(...)`. Simple enum `match`
+in literal named slots such as `_sfx["crystal"] = _wav(...)`. Simple enum `match`
 branches calling distinct parameterless visual builders are discovered as
 separate assets. For other supported factories, put
-`# @asset-site entity gem Gem pickup` or
-`# @asset-site audio gem_chime Gem chime` immediately above a top-level function
+`# @asset-site entity crystal Crystal pickup` or
+`# @asset-site audio crystal_chime Crystal chime` immediately above a top-level function
 with no required parameters; an audio label may also precede a named sound
 assignment. Entity factories need visible 3D geometry, audio factories an
 AudioStream return type. These comments describe source sites, not registry
@@ -60,7 +60,7 @@ so a regenerated model with different dimensions still fits. Preserve the
 physics body, collider, movement, camera and references used by visual effects.
 A CharacterBody3D may be a car: do not assume a humanoid rig or animation
 clips. Play animations only if the delivered model actually contains them.
-Do not install a legacy addon or autoload to use `ArtBank.scene()`.
+Do not add a legacy addon or autoload to use `ArtBank.scene()`.
 
 ## Static models and jointed characters
 

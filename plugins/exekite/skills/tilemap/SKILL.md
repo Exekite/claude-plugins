@@ -69,7 +69,7 @@ Build the TileSet once and assign the same instance to every layer in `_ready()`
 
 Programmatically:
 ```gdscript
-@onready var ground: TileMapLayer = $Ground
+@onready var ground: TileMapLayer = get_node("Ground")
 
 func _ready() -> void:
     # Paint a 10x1 row of grass (atlas coords (0,0)) at world cells (0..9, 5):
@@ -146,7 +146,7 @@ var world_pos := ground.to_global(ground.map_to_local(Vector2i(3, 5)))
 A pattern: paint markers in a "Spawns" TileMapLayer; on level start, iterate the cells and instance entities at their positions, then clear the markers.
 
 ```gdscript
-@onready var spawns: TileMapLayer = $Spawns
+@onready var spawns: TileMapLayer = get_node("Spawns")
 const COIN := preload("res://scenes/coin.tscn")
 const ENEMY := preload("res://scenes/enemy.tscn")
 

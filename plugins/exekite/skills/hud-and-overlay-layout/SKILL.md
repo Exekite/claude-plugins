@@ -111,7 +111,7 @@ becomes 14.63px high. Anchoring alone cannot fix this.
 
 Read `responsive_overlay.md` in **this skill's directory** for a complete,
 native-tested example. Copy and adapt it into the game's own scripts: its title,
-counts and action names are examples. Never reference the skill's `/opt/...`
+counts and action names are examples. Never reference this skill's own file
 path from exported game code, and do not register it as a platform autoload.
 
 The example puts one manually sized Control directly under a CanvasLayer. Give

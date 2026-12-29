@@ -64,7 +64,7 @@ button, keep the action as a parallel path:
 
 ```gdscript
 func _ready() -> void:
-    $StartButton.pressed.connect(_start)
+    get_node("StartButton").pressed.connect(_start)
 
 func _process(_delta: float) -> void:
     if Input.is_action_just_pressed("ui_accept"):
@@ -124,7 +124,7 @@ extends Node
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
-    $Gameplay.process_mode = Node.PROCESS_MODE_PAUSABLE
+    get_node("Gameplay").process_mode = Node.PROCESS_MODE_PAUSABLE
     get_tree().paused = true # Pre-spawned gameplay waits behind the title.
 
 func _start_or_resume() -> void:

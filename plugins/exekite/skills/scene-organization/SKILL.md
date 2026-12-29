@@ -12,7 +12,7 @@ Vanilla Godot. The filesystem is the source of truth. There is no manifest above
 ```
 project_root/
 ├── project.godot                  # HARNESS-WRITTEN. You may not touch it.
-├── export_presets.cfg             # harness-written
+├── (the export presets file)      # harness-written
 ├── scenes/
 │   └── Main.tscn                  # THE ENTRY SCENE. run/main_scene points here.
 ├── <anything>.gd                  # scripts live wherever you want them

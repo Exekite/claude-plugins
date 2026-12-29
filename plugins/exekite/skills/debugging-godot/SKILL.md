@@ -104,9 +104,9 @@ Print the signal source before `await` if confused: `print("awaiting ", t, " tim
 
 ### Scene structure mismatch
 
-`@onready var sprite: Sprite2D = $Sprite2D` fails silently (returns null) if the child node was renamed. Symptoms: null reference errors on the next line that uses `sprite`.
+`@onready var sprite: Sprite2D = get_node("Sprite2D")` fails silently (returns null) if the child node was renamed. Symptoms: null reference errors on the next line that uses `sprite`.
 
-A renamed child makes `$Sprite2D` log `Node not found: "Sprite2D"` at runtime and leaves the var null — the boot tier's stderr shows it. When an @onready var is null, diff the node names in the `.tscn` against the paths in the script.
+A renamed child makes `get_node("Sprite2D")` log `Node not found: "Sprite2D"` at runtime and leaves the var null — the boot tier's stderr shows it. When an @onready var is null, diff the node names in the `.tscn` against the paths in the script.
 
 ### Visible but no input
 
