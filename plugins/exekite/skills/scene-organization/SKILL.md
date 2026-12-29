@@ -11,7 +11,7 @@ Vanilla Godot. The filesystem is the source of truth. There is no manifest above
 
 ```
 project_root/
-├── project.godot                  # HARNESS-WRITTEN. You may not touch it.
+├── (Godot's project file)         # HARNESS-WRITTEN. You may not touch it.
 ├── (the export presets file)      # harness-written
 ├── scenes/
 │   └── Main.tscn                  # THE ENTRY SCENE. run/main_scene points here.
@@ -19,7 +19,7 @@ project_root/
 └── <anything>.tres                # typed Resource values, likewise
 ```
 
-**The hosted authoring path rules are enforced.** `.godot/` and other
+**The hosted authoring path rules are enforced.** Godot's cache folder and other
 platform-managed/private paths are refused. Read the returned turn state
 rather than assuming a refusal rolled back the draft. (`.json` and `.md` are
 also accepted suffixes.)

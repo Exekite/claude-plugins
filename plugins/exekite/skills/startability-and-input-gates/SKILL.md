@@ -46,7 +46,7 @@ event-only title never advanced and the run reported a game that would not
 start. The probe sends both forms now, and re-sends until a player exists.
 
 `ui_accept` is bound to **Space, Enter and the keypad Enter** by the
-harness-written `project.godot` — you cannot add actions, so use the ones that
+harness-written project file — you cannot add actions, so use the ones that
 exist.
 
 ## Why `keycode` specifically fails

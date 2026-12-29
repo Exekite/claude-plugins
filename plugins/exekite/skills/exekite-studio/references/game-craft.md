@@ -32,7 +32,7 @@ Paid generations run one at a time. After one succeeds, game changes can start a
 
 Typed Blender operations can create, transform, duplicate, bevel, set materials on, or delete supported objects without arbitrary scripts. Keep a model focused on one game asset. Use returned model identifiers and checkpoint hashes for edits and saves; preview its actual geometry and material. Use the returned registration/model path in game code rather than guessing an asset path. Changes remain subject to the surrounding authoring turn's final gate and rollback.
 
-Use `begin_file_upload` for the declared purpose and exact file size/hash, then the corresponding typed attachment/import tool. Treat upload URLs as short-lived capabilities, not public sharing links. Keep credentials out of uploaded files.
+Use `begin_file_upload` for the declared purpose and exact file size/hash, then the corresponding typed attachment/import tool. Treat upload URLs as short-lived capabilities, not public sharing links. Keep private keys out of uploaded files.
 
 Use the same read, wiring-turn and playtest steps after asset attachment. A separate model preview or upload receipt does not establish that the game uses it.
 

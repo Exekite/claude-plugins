@@ -47,7 +47,7 @@ Two integers per body, each a bitfield over 32 named "physics layers":
 An Area2D detects B when `A.mask & B.layer != 0`; B does not need to scan A.
 Body collision response also depends on the body types and their movement.
 
-**This platform's `project.godot` declares NO `[layer_names]`.** You cannot add
+**This platform's project file declares NO `[layer_names]`.** You cannot add
 any — the harness owns that file and you may not write it. So layers are bare
 numbers here, and the only place their meaning can live is your code.
 
@@ -72,7 +72,7 @@ func _ready() -> void:
 the values happen to coincide, but the helper preserves other set bits. Pick the index
 helpers and stay with them.
 
-A typical setup:
+A typical arrangement:
 
 | Thing | Layer | Mask |
 |---|---|---|

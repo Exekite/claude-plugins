@@ -107,7 +107,7 @@ Signals aren't always right. Direct calls beat signals when:
 ## Fan-out across unrelated systems (no autoload exists)
 
 There is **no `EventBus`, no `GameState`, no platform wrapper** in an authored game. The
-harness writes `project.godot` with the entire `[autoload]` section stripped, and
+harness writes Godot's project file with the entire `[autoload]` section stripped, and
 you may not write `addons/`, so every global singleton name you might have seen
 elsewhere is an undeclared identifier here — a parse error the gate catches.
 
@@ -203,7 +203,7 @@ For example, initialize a mute toggle from
 ## Anti-patterns
 
 - The Godot 3 string-based `connect("signal", target, "method")` form. Doesn't compile in 4. Always use the callable form.
-- Reaching for a global singleton — `EventBus`, `GameState`, `AudioManager` and the rest are STRIPPED from `project.godot`. Any of them used as a global is an undeclared identifier at parse time.
+- Reaching for a global singleton — `EventBus`, `GameState`, `AudioManager` and the rest are STRIPPED from the project file. Any of them used as a global is an undeclared identifier at parse time.
 - Forgetting `.connect()` after declaring a signal. The signal is a no-op until something connects.
 - Connecting in `_ready()` to a child that doesn't exist yet (e.g. spawned dynamically later in `_ready`). Move the connect to right after the `add_child` call.
 - Untyped args on your OWN local signals. `signal hit(damage)` is legal but `signal hit(damage: int)` documents intent and catches bad emits.

@@ -168,7 +168,7 @@ cached. `get_node()` in `_process` is cheap but not free — bind it with
 
 ## When the game will not boot at all
 
-The recovery procedure that used to be here began "open `project.godot` in a
+The recovery procedure that used to be here began "open Godot's project file in a
 text editor and delete the `[autoload]` line". You may not write that file —
 the operation refuses forbidden writes. Read the returned turn state rather
 than assuming a refusal rolled back the draft. The version that works here:

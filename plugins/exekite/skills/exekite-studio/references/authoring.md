@@ -22,7 +22,7 @@ After a media job succeeds, you can acquire or activate the source writer at onc
 
 Read the relevant files and their SHA-256 values at a consistent revision or within the selected turn. Use the returned hashes in `apply_changes`, and the current turn `expected_sequence`. Use `expected_sha256: null` only for a genuinely new file. A sequence can advance after checks or other accepted turn operations; refresh `get_turn` when needed.
 
-Use a small coherent batch of writes, literal replacements, patches, moves, or deletions appropriate to the change. Keep platform-managed harness/configuration files outside authored edits. A refused path or protected-file error calls for a supported tool or a revised design, not renamed copies or obfuscated instructions.
+Use a small coherent batch of writes, literal replacements, patches, moves, or deletions appropriate to the change. Keep platform-managed harness files outside authored edits. A refused path or protected-file error calls for a supported tool or a revised design, not renamed copies or obfuscated instructions.
 
 One call carries at most 1 MiB. Split a large change across several `apply_changes` calls, a few files per call; a larger call is refused with `REQUEST_TOO_LARGE`, which names the limit and the call's size and changes nothing. A turn's whole draft is limited to 15 MiB (`get_turn` reports `draft_bytes` against `draft_limit_bytes`); land the turn before adding more.
 

@@ -85,7 +85,7 @@ func _ready() -> void:
 
 The Ground layer with a physics layer assigned will register collision shapes per painted tile. The collision shape is part of the tile's metadata in the TileSet — the `add_collision_polygon` code above.
 
-CharacterBody2D bodies with the right collision mask collide naturally — no extra setup beyond layer/mask matching.
+CharacterBody2D bodies with the right collision mask collide naturally — nothing extra needed beyond layer/mask matching.
 
 ## Terrain (autotile / wang tiles)
 
