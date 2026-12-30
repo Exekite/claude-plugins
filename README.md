@@ -2,7 +2,7 @@
 
 Exekite is a game studio you use through Claude. Claude writes a game's design, game code and scenes; Exekite stores the game, runs automated checks and playtests in an isolated workspace, keeps each verified revision, and prepares preview links, source exports and release builds. Generated sprites, images and 3D models are made only for a game in your Exekite account, as inputs to its build.
 
-This repository is the public source of the Exekite plugin. The plugin's folder, [plugins/exekite](https://github.com/exekite/claude-plugins/tree/main/plugins/exekite), holds the Exekite connector, `https://mcp.exekite.com/mcp`, and 15 skills that teach Claude the Exekite workflow and game development. Its README says what the plugin does, what it needs and what it sends.
+This repository is the public source of the Exekite plugin. The plugin's folder, [plugins/exekite](https://github.com/exekite/claude-plugins/tree/main/plugins/exekite), holds the Exekite connector, `https://mcp.exekite.com/mcp`, and the skill that teaches Claude the Exekite workflow. The connector serves Claude the game-development guides. Its README says what the plugin does, what it needs and what it sends.
 
 ## Get started
 
